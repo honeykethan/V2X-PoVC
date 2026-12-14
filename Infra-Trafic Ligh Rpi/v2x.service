@@ -1,0 +1,19 @@
+[Unit]
+Description=V2X Wireless Broadcast Bus & Daemon (RSU)
+After=NetworkManager.service wpa_supplicant.service
+Wants=NetworkManager.service
+
+[Service]
+Type=simple
+Environment="V2X_STATION_ID=RSU-PI-01"
+Environment="V2X_IFACE=wlan0"
+ExecStartPre=-/usr/bin/nmcli con up v2x-ap
+ExecStartPre=/usr/sbin/sysctl -w net.ipv4.conf.all.rp_filter=0
+ExecStartPre=/usr/sbin/sysctl -w net.ipv4.conf.wlan0.rp_filter=0
+ExecStartPre=-/usr/sbin/iw dev wlan0 set power_save off
+ExecStart=/usr/bin/python3 /opt/v2x/v2x_daemon.py
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

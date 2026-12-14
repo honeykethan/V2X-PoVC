@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eef4f9"><title>V2X-SHIELD | Security Dashboard</title>
+  <link rel="stylesheet" href="./style.css?v=attach-certs-1">
+</head>
+<body>
+  <main class="page">
+    <header class="header"><h1 class="poster-title">V2X-SHIELD: PROOF OF VEHICLE COHERENCE AND FEDERATED TRUST FOR SECURE V2X COMMUNICATION</h1></header>
+
+    <section class="nodes" aria-label="V2X bench nodes">
+      <article class="node-card vehicle-card" id="cardA">
+        <div class="card-top"><div class="node-title"><div class="vehicle-emblem"><svg class="car-illustration car-red" viewBox="0 0 56 42" aria-hidden="true"><path d="M9 27h3l3-10c.7-2 2.5-3 4.5-3h17c2 0 3.8 1.1 4.5 3l3 10h3c1.7 0 3 1.3 3 3v4H7v-4c0-1.7.3-3 2-3Z" fill="currentColor"/><path d="M18 16h8v9H14l2.3-7c.3-1.2.8-2 1.7-2Zm10 0h8c1 0 1.7.7 2.1 1.7l2.4 7H28z" fill="#f4f8fb"/><circle cx="15" cy="34" r="5" fill="#263c4a"/><circle cx="41" cy="34" r="5" fill="#263c4a"/><circle cx="15" cy="28" r="1.6" fill="#fff2bd"/><circle cx="44" cy="28" r="1.6" fill="#fff2bd"/></svg><span class="roof-beacon" id="beaconA" role="img" aria-label="Warning beacon off" title="Warning beacon off"></span></div><div><div class="node-kicker">V2X VEHICLE</div><h2>Vehicle A</h2></div></div><div class="vehicle-status-group"><div class="node-state" id="stateA"><i></i>WAITING</div><div class="povc-state" id="povcA">PoVC <b>—</b></div></div></div>
+        <div class="vehicle-data"><div class="speed-panel"><div class="label">SPEED</div><div class="speed"><span id="speedA">—</span><small>km/h</small></div><small class="speed-note" id="speedNoteA">Waiting for speed</small></div><div class="metric-grid" id="metricsA" aria-label="Vehicle A live signals"></div></div>
+      </article>
+
+      <article class="node-card vehicle-card" id="cardB">
+        <div class="card-top"><div class="node-title"><div class="vehicle-emblem"><svg class="car-illustration car-blue" viewBox="0 0 56 42" aria-hidden="true"><path d="M9 27h3l3-10c.7-2 2.5-3 4.5-3h17c2 0 3.8 1.1 4.5 3l3 10h3c1.7 0 3 1.3 3 3v4H7v-4c0-1.7.3-3 2-3Z" fill="currentColor"/><path d="M18 16h8v9H14l2.3-7c.3-1.2.8-2 1.7-2Zm10 0h8c1 0 1.7.7 2.1 1.7l2.4 7H28z" fill="#f4f8fb"/><circle cx="15" cy="34" r="5" fill="#263c4a"/><circle cx="41" cy="34" r="5" fill="#263c4a"/><circle cx="15" cy="28" r="1.6" fill="#fff2bd"/><circle cx="44" cy="28" r="1.6" fill="#fff2bd"/></svg><span class="roof-beacon" id="beaconB" role="img" aria-label="Warning beacon off" title="Warning beacon off"></span></div><div><div class="node-kicker">V2X VEHICLE</div><h2>Vehicle B</h2></div></div><div class="vehicle-status-group"><div class="node-state" id="stateB"><i></i>WAITING</div><div class="povc-state" id="povcB">PoVC <b>—</b></div></div></div>
+        <div class="vehicle-data"><div class="speed-panel"><div class="label">SPEED</div><div class="speed"><span id="speedB">—</span><small>km/h</small></div><small class="speed-note" id="speedNoteB">Waiting for speed</small></div><div class="metric-grid" id="metricsB" aria-label="Vehicle B live signals"></div></div>
+      </article>
+
+      <article class="node-card signal-card" id="cardSignal">
+        <div class="card-top"><div class="node-title"><div><div class="node-kicker">ROAD-SIDE UNIT</div><h2>Traffic Light</h2></div></div><div class="node-state" id="signalState"><i></i>WAITING</div></div>
+        <div class="signal-main"><svg class="signal-illustration" viewBox="0 0 84 136" role="img" aria-label="Traffic signal showing the latest received signal"><rect x="14" y="4" width="56" height="126" rx="14" fill="#172733"/><rect x="19" y="9" width="46" height="116" rx="11" fill="#263b49" stroke="#536570" stroke-width="2"/><circle id="signalRed" class="lamp lamp-red" cx="42" cy="31" r="12"/><circle id="signalAmber" class="lamp lamp-amber" cx="42" cy="67" r="12"/><circle id="signalGreen" class="lamp lamp-green" cx="42" cy="103" r="12"/></svg><div class="signal-readout"><div class="label">SIGNED SPAT SIGNAL</div><div class="signal-value" id="signalValue">UNKNOWN</div><div class="signal-detail" id="signalDetail">No fresh verified SPAT observed</div></div><div class="signal-data"><div><span>HAZARD PRIORITY</span><b id="priorityValue">UNKNOWN</b></div><div><span>LAST MESSAGE</span><b id="signalTime">—</b></div></div></div>
+      </article>
+    </section>
+
+    <section class="attack-bar">
+      <div class="attack-title"><div class="attack-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 20 6v5.2c0 5-3.4 8.5-8 10.3-4.6-1.8-8-5.3-8-10.3V6z"/><path d="m8.4 12.1 2.3 2.3 4.9-5"/></svg></div><div><h2>V2X Cybersecurity Operations</h2><p>Send signed SPAT and vehicle hazard test messages on the isolated V2X bench.</p></div></div>
+      <div class="attack-controls"><label class="sr-only" for="attackSelect">Select Wi-Fi operation</label><select id="attackSelect">
+        <option value="traffic_red">Send traffic light RED</option>
+        <option value="hazard_a">Send vehicle hazard · Vehicle A</option>
+        <option value="hazard_b">Send vehicle hazard · Vehicle B</option>
+      </select><button id="runAttack"><span>SEND TEST</span><b>↗</b></button></div>
+    </section>
+
+    <section class="console-layout">
+      <aside class="evidence-panel">
+        <div class="key-management">
+          <div class="management-heading"><svg class="section-symbol certificate-symbol" viewBox="0 0 32 32" aria-hidden="true"><path d="M8 3h12l6 6v12H8z"/><path d="M20 3v7h6M12 14h10M12 18h7"/><circle cx="12" cy="25" r="4"/><path d="m10 28-1 3 3-1 3 1-1-4"/></svg><h2>CA TRUST</h2></div>
+          <div class="trust-row"><span>Vehicle A CA</span><button class="trust-toggle" id="trustToggleA" data-identity="A" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7.5" cy="12" r="4.3"/><path d="M11.3 12H22v3h-2v2h-2v-2h-2v-2h-4.7z"/><path class="key-x" d="m4 4 16 16M20 4 4 20"/></svg><b id="trustLabelA">TRUSTED CA</b></button></div>
+          <div class="trust-row"><span>Vehicle B CA</span><button class="trust-toggle" id="trustToggleB" data-identity="B" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7.5" cy="12" r="4.3"/><path d="M11.3 12H22v3h-2v2h-2v-2h-2v-2h-4.7z"/><path class="key-x" d="m4 4 16 16M20 4 4 20"/></svg><b id="trustLabelB">TRUSTED CA</b></button></div>
+          <div class="trust-row"><span>Traffic Light CA</span><button class="trust-toggle" id="trustToggleTraffic" data-identity="traffic" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7.5" cy="12" r="4.3"/><path d="M11.3 12H22v3h-2v2h-2v-2h-2v-2h-4.7z"/><path class="key-x" d="m4 4 16 16M20 4 4 20"/></svg><b id="trustLabelTraffic">TRUSTED CA</b></button></div>
+          <div class="management-heading decrypt-title"><svg class="section-symbol key-section-symbol" viewBox="0 0 32 32" aria-hidden="true"><circle cx="11" cy="12" r="7"/><path d="m16 17 12 12m-5-5 3-3m-7-1 3-3"/></svg><h2>DECRYPT PROTECTED MESSAGES</h2></div>
+          <div class="decrypt-row"><label for="encryptionKeyA">Vehicle A key</label><input id="encryptionKeyA" type="file" accept=".key,application/octet-stream"><button id="applyEncryptionA" class="use-encryption-key" type="button" disabled>USE KEY</button><small id="encryptionStatusA">Choose a 32-byte key, then click Use Key</small></div>
+          <div class="decrypt-row"><label for="encryptionKeyB">Vehicle B key</label><input id="encryptionKeyB" type="file" accept=".key,application/octet-stream"><button id="applyEncryptionB" class="use-encryption-key" type="button" disabled>USE KEY</button><small id="encryptionStatusB">Choose a 32-byte key, then click Use Key</small></div>
+        </div>
+        <div class="evidence-head signing-key-panel"><div class="evidence-icon">✎</div><div><h2>Attack signing key</h2><small>RSU-01 FOR RED · UNO-Q-01/02 FOR HAZARD</small></div></div>
+        <div class="attack-key-row"><input id="attackSigningKeyFile" class="signing-key-input" type="file" accept=".key,application/octet-stream" aria-label="Select private signing key"><label class="ca-attach-toggle" for="attachPoVCCertificates"><input id="attachPoVCCertificates" type="checkbox"><span>Attach certificates</span></label></div>
+        <button id="applyAttackSigningKey" class="use-encryption-key" type="button" disabled>USE KEY</button>
+        <small class="signing-key-status" id="attackSigningKeyStatus"></small>
+      </aside>
+      <section class="terminal-card">
+        <div class="terminal-head"><div class="terminal-heading"><span class="terminal-lights"><i></i><i></i><i></i></span><div><b>LIVE MESSAGE CONSOLE</b><small>V2X AIR INTERFACE · UDP 5005</small></div></div><div class="terminal-tools"><span id="observerState" class="observer-readout">STARTING</span><span class="terminal-status"><i></i><span id="feedMode">WAITING</span></span><span class="event-total" id="feedCount">0 LINES</span><select id="consoleFilter" aria-label="Filter console messages by device"><option value="all">ALL DEVICES</option><option value="UNO-Q-01">UNO-Q-01</option><option value="UNO-Q-02">UNO-Q-02</option><option value="RSU-01">RSU-01</option><option value="other">OTHER</option></select><select id="logCount" aria-label="Number of recent messages to save"><option value="20">20 MSG</option><option value="100" selected>100 MSG</option><option value="250">250 MSG</option><option value="500">500 MSG</option><option value="all">ALL</option></select><button id="saveLog" title="Save selected messages as a CSV file">SAVE LOG</button><button id="clearFeed">CLEAR</button></div></div>
+        <div class="terminal-body" id="terminal"><div class="terminal-empty"><span>›</span><div><b>Listening for V2X messages</b><small>Connect to the bench Wi-Fi and start the dashboard server to receive live traffic.</small></div></div></div>
+        <div class="terminal-foot"><span><i></i> LIVE DATA · FIXED BENCH ACTIONS ENABLED</span><span id="eventCapacity">0 / 500 EVENTS</span></div>
+      </section>
+    </section>
+
+  </main>
+  <script src="./app.js?v=attach-certs-1"></script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+[Unit]
+Description=V2X Raspberry Pi AP Radio & Broadcast Tuning
+After=NetworkManager.service
+Wants=NetworkManager.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStartPre=/bin/sleep 2
+ExecStart=/usr/bin/nmcli con up v2x-ap
+ExecStart=/usr/sbin/iw dev wlan0 set power_save off
+ExecStart=/usr/sbin/sysctl -w net.ipv4.conf.all.rp_filter=0
+ExecStart=/usr/sbin/sysctl -w net.ipv4.conf.wlan0.rp_filter=0
+
+[Install]
+WantedBy=multi-user.target
