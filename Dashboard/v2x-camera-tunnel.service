@@ -1,0 +1,14 @@
+[Unit]
+Description=V2X RSU camera SSH tunnel
+After=network-online.target
+Wants=network-online.target
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/ssh -NT -o BatchMode=yes -o ExitOnForwardFailure=yes -o ConnectTimeout=8 -o ServerAliveInterval=15 -o ServerAliveCountMax=3 -L 127.0.0.1:18082:127.0.0.1:8080 honeykethan@192.168.50.2
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=default.target

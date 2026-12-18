@@ -1,0 +1,20 @@
+[Unit]
+Description=V2X pedestrian detection, camera stream and zone controller
+Wants=v2x-wifi-tune.service v2x.service
+After=network.target v2x-wifi-tune.service v2x.service
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+User=honeykethan
+WorkingDirectory=/home/honeykethan/V2X
+Environment=PYTHONUNBUFFERED=1
+Environment=BUZZER_GPIO=26
+ExecStart=/usr/bin/python3 /home/honeykethan/V2X/camera_viewer.py --rsu --camera 0 --zone /home/honeykethan/V2X/road_zone.json --zone-inset 40 --buzzer-gpio ${BUZZER_GPIO}
+Restart=always
+RestartSec=5
+KillSignal=SIGINT
+TimeoutStopSec=15
+
+[Install]
+WantedBy=multi-user.target

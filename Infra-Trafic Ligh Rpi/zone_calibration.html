@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Road zone calibration</title>
+<style>
+body { font: 16px system-ui; max-width: 850px; margin: 20px auto; padding: 0 12px; }
+.stage { position: relative; width: fit-content; max-width: 100%; }
+.stage img { display: block; max-width: 100%; }
+canvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: crosshair; touch-action: none; }
+button { margin: 8px 4px 8px 0; padding: 8px; }
+</style>
+</head>
+<body>
+<h1>Road zone calibration</h1>
+<p>Click the corners of the road or zebra crossing in order. Keep the sidewalk outside the outline.</p>
+<div class="stage">
+<img src="/stream" alt="Live camera">
+<canvas width="640" height="480"></canvas>
+</div>
+<button id="undo">Undo point</button>
+<button id="clear">Start new outline</button>
+<button id="save">Save road zone</button>
+<p id="status"></p>
+<p><a href="/">Back to viewer</a></p>
+<script>
+const canvas = document.querySelector("canvas");
+const ctx = canvas.getContext("2d");
+const status = document.querySelector("#status");
+let points = __ZONE__;
+function draw() {
+  ctx.clearRect(0, 0, 640, 480);
+  if (points.length) {
+    ctx.beginPath();
+    points.forEach(([x,y], i) => i ? ctx.lineTo(x*640,y*480) : ctx.moveTo(x*640,y*480));
+    if (points.length >= 3) {
+      ctx.closePath();
+      ctx.fillStyle = "rgba(0,255,80,0.16)";
+      ctx.fill();
+    }
+    ctx.strokeStyle = "#ffdf00"; ctx.lineWidth = 3; ctx.stroke();
+    points.forEach(([x,y]) => {
+      ctx.beginPath(); ctx.arc(x*640,y*480,5,0,2*Math.PI);
+      ctx.fillStyle = "#ffdf00"; ctx.fill();
+    });
+  }
+  status.textContent = points.length + " points. Save requires at least 3.";
+}
+canvas.addEventListener("pointerdown", e => {
+  const r = canvas.getBoundingClientRect();
+  points.push([+( (e.clientX-r.left)/r.width ).toFixed(4),
+               +( (e.clientY-r.top)/r.height ).toFixed(4)]);
+  draw();
+});
+document.querySelector("#undo").onclick = () => { points.pop(); draw(); };
+document.querySelector("#clear").onclick = () => { points = []; draw(); };
+document.querySelector("#save").onclick = async () => {
+  if (points.length < 3) { status.textContent = "Select at least 3 points."; return; }
+  try {
+    const response = await fetch("/zone", {
+      method: "POST",
+      headers: {"Content-Type": "application/json", "X-Zone-Token": "__TOKEN__"},
+      body: JSON.stringify(points)
+    });
+    if (!response.ok) throw new Error(await response.text());
+    status.textContent = "Road zone saved and applied.";
+  } catch (e) { status.textContent = "Save failed: " + e.message; }
+};
+draw();
+</script>
+</body>
+</html>
